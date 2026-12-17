@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>闪电加速器常见问题 FAQ：连不上、掉速、订阅 403 怎么处理</title>
+<meta name="description" content="闪电加速器排障 FAQ：订阅 403、节点全红、网页打不开、晚高峰掉速、Clash 与小火箭常见报错的处理顺序，附 FAQPage 结构化数据与逐条排查步骤。">
+<meta name="keywords" content="闪电加速器,机场常见问题,Clash 订阅 403,节点连不上,稳定加速器,机场推荐">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sdj-net62.com.cn/faq.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="闪电加速器 · 客户端文档站">
+<meta property="og:title" content="闪电加速器常见问题 FAQ：连不上、掉速、订阅 403 怎么处理">
+<meta property="og:description" content="按错误码与现象分类的排障顺序，每条给具体处理动作。">
+<meta property="og:url" content="https://sdj-net62.com.cn/faq.html">
+<link rel="icon" href="./assets/ad-popup.png" type="image/png">
+<link rel="stylesheet" href="./assets/skin.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"订阅链接打开提示 403","acceptedAnswer":{"@type":"Answer","text":"三种原因：token 过期、订阅域名被本地网络拦截、设备数超限。处理顺序是先在控制台重置订阅链接（旧链接立即失效），再确认当前在线设备数没超套餐上限，最后用下面这条命令区分是权限问题还是网络问题。"}},{"@type":"Question","name":"订阅更新后节点数变少","acceptedAnswer":{"@type":"Answer","text":"换订阅格式会改变节点集合。Clash 格式包含全部分组，base64 格式只包含可选节点，所以小火箭导入后通常比 Clash 少二三十个。这是正常的，别以为是少发了节点。"}},{"@type":"Question","name":"订阅更新报「不支持的配置」","acceptedAnswer":{"@type":"Answer","text":"格式和客户端不匹配。Clash 系列吃 YAML，v2rayN 与 Shadowrocket 吃 base64，sing-box 吃 JSON。三者互换必然报这个错。"}},{"@type":"Question","name":"节点全部红色 / 延迟 -1","acceptedAnswer":{"@type":"Answer","text":"按概率排序：系统时间不同步（占一半以上）、防火墙拦了内核、同时开着两个代理软件、入口 IP 在你所在地区不可达。前三条都能在五分钟内排除，第四条换入口城市试。"}},{"@type":"Question","name":"能测延迟，网页打不开","acceptedAnswer":{"@type":"Answer","text":"典型是 DNS 与路由层的问题。先确认系统代理与 TUN 不要同时开，再检查 DNS 是否泄漏：访问任意 DNS 检测页，看解析服务器所在国家。显示国内运营商的，说明 DNS 走了直连，开了 fake-ip 之后一般就恢复。"}},{"@type":"Question","name":"连上几分钟就断","acceptedAnswer":{"@type":"Answer","text":"三个方向：设备数超限被踢、订阅到期、本地网络存在强制门户（公司网、酒店网）。先看控制台的在线设备列表，是不是有陌生设备在占用额度。"}},{"@type":"Question","name":"晚高峰 4K 一直缓冲","acceptedAnswer":{"@type":"Answer","text":"先看节点后缀。带 BGP 的在 21:00 后跨境跳点丢包能到 3%，换 IEPL / IPLC 节点。数据对照见 三个月实测 。"}},{"@type":"Question","name":"速度上不去但延迟正常","acceptedAnswer":{"@type":"Answer","text":"单线程瓶颈，不一定是线路问题。用四线程并发测一次，如果并发吞吐是单线程的两倍以上，说明是 TCP 窗口或 mux 配置问题，跟机场无关。客户端配置见 Clash 教程 。"}},{"@type":"Question","name":"直播推流卡顿","acceptedAnswer":{"@type":"Answer","text":"九成是 UDP 转发没开。Clash Meta 默认开启，小火箭默认关闭，需要手动在节点详情里打开。实测开与不开的首帧延迟差 150 ms 以上，详见 小火箭实战 。"}},{"@type":"Question","name":"奈飞只能看自制剧","acceptedAnswer":{"@type":"Answer","text":"出口 IP 被判为广播或数据中心。切到专线的原生 IP 组，检测方法在 流媒体解锁实测 第一节。"}},{"@type":"Question","name":"ChatGPT 一直弹人机验证","acceptedAnswer":{"@type":"Answer","text":"IP 信誉分低。换香港或新加坡的专线节点，并把 AI 域名固定在手动选择组，不要放进自动选择，避免被切到差的节点。"}},{"@type":"Question","name":"流量消耗异常快","acceptedAnswer":{"@type":"Answer","text":"常见原因是开了 TUN 并且路由规则写错，把国内流量也代理了。检查路由规则里 GEOIP,CN 是否在 MATCH 之前，以及是否误开了「全局路由」。"}},{"@type":"Question","name":"支持几台设备同时在线","acceptedAnswer":{"@type":"Answer","text":"入门档 3 台、进阶档 6 台、专线档 8 台、年付专线 12 台。超限表现是订阅拉取 403 或频繁掉线，退出一台设备后自动恢复。"}},{"@type":"Question","name":"套餐到期前的流量怎么算","acceptedAnswer":{"@type":"Answer","text":"流量按自然月结算，不结转。月底最后三天用不完的额度不会累积到下月，这一点在购买页写着，别到月底才发现。"}},{"@type":"Question","name":"以上都排查完还是不行","acceptedAnswer":{"@type":"Answer","text":"带上控制台的账号 ID、客户端版本、订阅返回码，直接提工单。夜间 20 分钟内响应。"}}]}</script>
+<meta name="twitter:card" content="summary">
+</head>
+<body class="sdj62-body">
+<div class="sdj62-shell">
+
+  <aside class="sdj62-side" aria-label="文档目录">
+    <a class="sdj62-brand" href="./index.html"><b>闪电加速器 · 文档</b><span>sdj-net62.com.cn</span></a>
+    <input class="sdj62-search" type="search" placeholder="搜索：订阅 / 分流 / 延迟" aria-label="站内搜索">
+    <div class="sdj62-navgroup">
+      <p>快速开始</p>
+      <ul class="sdj62-navlist"><li><a href="./index.html">订阅节点获取指南</a></li></ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>客户端配置</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./clash-node-setup.html">Clash Verge / Meta 订阅配置</a></li>
+        <li><a href="./shadowrocket-tutorial.html">Shadowrocket 小火箭节点</a></li>
+        <li><a href="./v2rayn-windows-guide.html">v2rayN Windows 端</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>线路与实测</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./iplc-airport-review.html">IEPL 与普通中转对比</a></li>
+        <li><a href="./streaming-unlock.html">流媒体解锁实测</a></li>
+        <li><a href="./airport-recommendation.html">稳定机场挑选清单</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>排障</p>
+      <ul class="sdj62-navlist"><li><a class="sdj62-on" href="./faq.html">常见问题 FAQ</a></li></ul>
+    </div>
+    <div class="sdj62-sidefoot">
+      文档最后校对：2026-12-06<br>
+      问题按「现象 → 定位 → 处理」组织
+    </div>
+  </aside>
+
+  <main class="sdj62-main">
+    <nav class="sdj62-breadcrumb" aria-label="面包屑">
+      <a href="./index.html">文档</a> / 排障 / 常见问题
+    </nav>
+
+    <h1 class="sdj62-h1">闪电加速器常见问题 FAQ：连不上、掉速、订阅 403 怎么处理</h1>
+
+    <p class="sdj62-lead">
+      这一页只写排障，按「现象 → 定位 → 处理」组织。每条都给出具体能敲的命令或能点的菜单位置，不写「请检查网络」这种废话。遇到没覆盖的情况，先按下面第一条的顺序过一遍，八成能自己解决。
+    </p>
+
+    <div class="sdj62-metarow">
+      <span>更新 2026-12-06</span>
+      <span>收录 12 个问题</span>
+      <span>覆盖三端客户端</span>
+    </div>
+
+    <div class="sdj62-toc"><p>本页目录</p><ol></ol></div>
+
+    <article class="sdj62-article">
+
+      <h2 id="sdj62-f0">零、统一排障顺序</h2>
+      <p>
+        别上来就换节点。按这个顺序走，绝大多数问题在第二步就能定位：
+      </p>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead><tr><th>步</th><th>做什么</th><th>怎么判断</th></tr></thead>
+          <tbody>
+            <tr><td class="sdj62-num">1</td><td>确认账号未欠费、流量未耗尽、设备数未超限</td><td>控制台首页三个数字</td></tr>
+            <tr><td class="sdj62-num">2</td><td>curl 直接拉订阅，看 HTTP 状态码</td><td>200 正常；403 权限类；000 网络类</td></tr>
+            <tr><td class="sdj62-num">3</td><td>ping / tcping 入口 IP</td><td>通但慢 → 节点负载；不通 → 本地或入口故障</td></tr>
+            <tr><td class="sdj62-num">4</td><td>确认只有一个客户端在接管流量</td><td>任务管理器里只应有一个代理内核</td></tr>
+            <tr><td class="sdj62-num">5</td><td>检查系统时间</td><td>与网络时间偏差 &lt; 90 秒</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sdj62-f1">一、订阅相关</h2>
+      <h3>订阅链接打开提示 403</h3>
+      <p>
+        三种原因：token 过期、订阅域名被本地网络拦截、设备数超限。处理顺序是先在控制台重置订阅链接（旧链接立即失效），再确认当前在线设备数没超套餐上限，最后用下面这条命令区分是权限问题还是网络问题。
+      </p>
+      <pre><code>curl -sS -o /dev/null -w "%{http_code}\n" -m 15 "$SUB_URL"
+# 403 → 权限 / token；000 → 网络不可达；200 → 正常</code></pre>
+
+      <h3>订阅更新后节点数变少</h3>
+      <p>
+        换订阅格式会改变节点集合。Clash 格式包含全部分组，base64 格式只包含可选节点，所以小火箭导入后通常比 Clash 少二三十个。这是正常的，别以为是少发了节点。
+      </p>
+
+      <h3>订阅更新报「不支持的配置」</h3>
+      <p>
+        格式和客户端不匹配。Clash 系列吃 YAML，v2rayN 与 Shadowrocket 吃 base64，sing-box 吃 JSON。三者互换必然报这个错。
+      </p>
+
+      <h2 id="sdj62-f2">二、连接相关</h2>
+      <h3>节点全部红色 / 延迟 -1</h3>
+      <p>
+        按概率排序：系统时间不同步（占一半以上）、防火墙拦了内核、同时开着两个代理软件、入口 IP 在你所在地区不可达。前三条都能在五分钟内排除，第四条换入口城市试。
+      </p>
+      <pre><code># Windows 强制同步时间
+w32tm /resync
+# 查看防火墙是否放行
+netsh advfirewall firewall show rule name=all | findstr /i clash</code></pre>
+
+      <h3>能测延迟，网页打不开</h3>
+      <p>
+        典型是 DNS 与路由层的问题。先确认系统代理与 TUN 不要同时开，再检查 DNS 是否泄漏：访问任意 DNS 检测页，看解析服务器所在国家。显示国内运营商的，说明 DNS 走了直连，开了 fake-ip 之后一般就恢复。
+      </p>
+
+      <h3>连上几分钟就断</h3>
+      <p>
+        三个方向：设备数超限被踢、订阅到期、本地网络存在强制门户（公司网、酒店网）。先看控制台的在线设备列表，是不是有陌生设备在占用额度。
+      </p>
+
+      <h2 id="sdj62-f3">三、速度相关</h2>
+      <h3>晚高峰 4K 一直缓冲</h3>
+      <p>
+        先看节点后缀。带 <code>BGP</code> 的在 21:00 后跨境跳点丢包能到 3%，换 <code>IEPL</code> / <code>IPLC</code> 节点。数据对照见 <a href="./iplc-airport-review.html">三个月实测</a>。
+      </p>
+
+      <h3>速度上不去但延迟正常</h3>
+      <p>
+        单线程瓶颈，不一定是线路问题。用四线程并发测一次，如果并发吞吐是单线程的两倍以上，说明是 TCP 窗口或 mux 配置问题，跟机场无关。客户端配置见 <a href="./clash-node-setup.html">Clash 教程</a>。
+      </p>
+
+      <h3>直播推流卡顿</h3>
+      <p>
+        九成是 UDP 转发没开。Clash Meta 默认开启，小火箭默认关闭，需要手动在节点详情里打开。实测开与不开的首帧延迟差 150 ms 以上，详见 <a href="./shadowrocket-tutorial.html">小火箭实战</a>。
+      </p>
+
+      <h2 id="sdj62-f4">四、解锁相关</h2>
+      <h3>奈飞只能看自制剧</h3>
+      <p>
+        出口 IP 被判为广播或数据中心。切到专线的原生 IP 组，检测方法在 <a href="./streaming-unlock.html">流媒体解锁实测</a> 第一节。
+      </p>
+
+      <h3>ChatGPT 一直弹人机验证</h3>
+      <p>
+        IP 信誉分低。换香港或新加坡的专线节点，并把 AI 域名固定在手动选择组，不要放进自动选择，避免被切到差的节点。
+      </p>
+
+      <h2 id="sdj62-f5">五、账号与计费</h2>
+      <h3>流量消耗异常快</h3>
+      <p>
+        常见原因是开了 TUN 并且路由规则写错，把国内流量也代理了。检查路由规则里 <code>GEOIP,CN</code> 是否在 <code>MATCH</code> 之前，以及是否误开了「全局路由」。
+      </p>
+
+      <h3>支持几台设备同时在线</h3>
+      <p>
+        入门档 3 台、进阶档 6 台、专线档 8 台、年付专线 12 台。超限表现是订阅拉取 403 或频繁掉线，退出一台设备后自动恢复。
+      </p>
+
+      <h3>套餐到期前的流量怎么算</h3>
+      <p>
+        流量按自然月结算，不结转。月底最后三天用不完的额度不会累积到下月，这一点在购买页写着，别到月底才发现。
+      </p>
+
+      <div class="sdj62-cta sdj62-cta--light">
+        <h3>以上都排查完还是不行</h3>
+        <p>带上控制台的账号 ID、客户端版本、订阅返回码，直接提工单。夜间 20 分钟内响应。</p>
+        <div class="sdj62-btnrow">
+          <a class="sdj62-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">前往控制台提工单</a>
+          <a class="sdj62-btn sdj62-btn--ghost" href="./index.html">回到订阅获取指南</a>
+        </div>
+      </div>
+
+    </article>
+
+    <footer class="sdj62-foot">
+      <p>闪电加速器文档站 · sdj-net62.com.cn · FAQ 按客户端实测整理</p>
+      <p>相关阅读：<a href="./clash-node-setup.html">Clash 配置</a> · <a href="./shadowrocket-tutorial.html">小火箭配置</a> · <a href="./v2rayn-windows-guide.html">v2rayN 配置</a> · <a href="./airport-recommendation.html">机场挑选清单</a></p>
+      <p>© 2026 sdj-net62.com.cn</p>
+    </footer>
+  </main>
+</div>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

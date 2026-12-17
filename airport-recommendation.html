@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>稳定机场挑选清单：六条硬指标与避坑记录 | 闪电加速器机场推荐</title>
+<meta name="description" content="稳定加速器怎么挑？这篇给出六条可验证的硬指标：线路类型、峰值抖动、订阅稳定性、流量计费口径、支付与退款、客服响应，附闪电加速器逐条对照的实测结论。">
+<meta name="keywords" content="机场推荐,稳定加速器,闪电加速器,机场怎么选,Clash 节点订阅,IEPL 专线">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sdj-net62.com.cn/airport-recommendation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="闪电加速器 · 客户端文档站">
+<meta property="og:title" content="稳定机场挑选清单：六条硬指标与避坑记录">
+<meta property="og:description" content="从线路类型到退款政策，六条可验证指标逐条拆，附闪电加速器的对照结论。">
+<meta property="og:url" content="https://sdj-net62.com.cn/airport-recommendation.html">
+<link rel="icon" href="./assets/ad-popup.png" type="image/png">
+<link rel="stylesheet" href="./assets/skin.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "稳定机场挑选清单：六条硬指标与避坑记录",
+  "description": "线路类型、峰值抖动、订阅稳定性、流量计费口径、支付与退款、客服响应六条指标的可验证检查方法，附闪电加速器对照结论。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-11-12",
+  "dateModified": "2026-11-29",
+  "wordCount": 2050,
+  "keywords": "机场推荐,稳定加速器,闪电加速器,机场怎么选",
+  "author": {"@type": "Person", "name": "老 K"},
+  "publisher": {"@type": "Organization", "name": "闪电加速器文档站", "url": "https://sdj-net62.com.cn/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sdj-net62.com.cn/airport-recommendation.html"}
+}
+</script>
+<meta name="twitter:card" content="summary">
+</head>
+<body class="sdj62-body">
+<div class="sdj62-shell">
+
+  <aside class="sdj62-side" aria-label="文档目录">
+    <a class="sdj62-brand" href="./index.html"><b>闪电加速器 · 文档</b><span>sdj-net62.com.cn</span></a>
+    <input class="sdj62-search" type="search" placeholder="搜索：订阅 / 分流 / 延迟" aria-label="站内搜索">
+    <div class="sdj62-navgroup">
+      <p>快速开始</p>
+      <ul class="sdj62-navlist"><li><a href="./index.html">订阅节点获取指南</a></li></ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>客户端配置</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./clash-node-setup.html">Clash Verge / Meta 订阅配置</a></li>
+        <li><a href="./shadowrocket-tutorial.html">Shadowrocket 小火箭节点</a></li>
+        <li><a href="./v2rayn-windows-guide.html">v2rayN Windows 端</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>线路与实测</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./iplc-airport-review.html">IEPL 与普通中转对比</a></li>
+        <li><a href="./streaming-unlock.html">流媒体解锁实测</a></li>
+        <li><a class="sdj62-on" href="./airport-recommendation.html">稳定机场挑选清单</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>排障</p>
+      <ul class="sdj62-navlist"><li><a href="./faq.html">常见问题 FAQ</a></li></ul>
+    </div>
+    <div class="sdj62-sidefoot">
+      文档最后校对：2026-11-29<br>
+      结论基于 6 家机场对照试用
+    </div>
+  </aside>
+
+  <main class="sdj62-main">
+    <nav class="sdj62-breadcrumb" aria-label="面包屑">
+      <a href="./index.html">文档</a> / 线路与实测 / 机场挑选清单
+    </nav>
+
+    <h1 class="sdj62-h1">稳定机场挑选清单：六条硬指标，逐条能验证</h1>
+
+    <p class="sdj62-lead">
+      「稳定」这个词被用烂了。真正的稳定不是宣传页上的四个字，而是能被复现的数字：峰值抖动多少毫秒、丢包多少、订阅链接挂过几次。这篇把挑机场的六条指标拆成可执行动作，每条都说明怎么验、不合格是什么样，最后给出闪电加速器的对照结论。
+    </p>
+
+    <div class="sdj62-metarow">
+      <span>更新 2026-11-29</span>
+      <span>阅读约 9 分钟</span>
+      <span>对照样本 6 家</span>
+    </div>
+
+    <div class="sdj62-toc"><p>本页目录</p><ol></ol></div>
+
+    <article class="sdj62-article">
+
+      <h2 id="sdj62-a1">指标一：线路类型写在明面上</h2>
+      <p>
+        第一眼就看它敢不敢写线路。写着「高速节点」「优质线路」但说不出是 IEPL、IPLC 还是公网中转的，基本可以跳过。敢写具体入口城市和出口区域的，至少在技术上是懂的。
+      </p>
+      <p>
+        验证方法：进控制台看节点命名。<code>HK-IEPL-01</code> 这种带线路标识的能对得上；全是 <code>香港 01</code>、<code>香港 02</code> 的，你连它走什么线路都无从判断。
+      </p>
+      <p>
+        闪电加速器在这一点上是明牌的：专线节点带 <code>IEPL</code> / <code>IPLC</code> 后缀，中转节点带 <code>BGP</code> 后缀，控制台还挂着每个入口的实时延迟。对照数据见 <a href="./iplc-airport-review.html">三个月专线实测</a>。
+      </p>
+
+      <h2 id="sdj62-a2">指标二：峰值抖动，不是峰值速度</h2>
+      <p>
+        测速截图里的 800 Mbps 是瞬时值，对你没用。真正影响体感的是抖动：晚高峰 RTT 一会 40ms 一会 300ms，视频就会无限转圈。
+      </p>
+      <p>
+        验证方法：晚 21:00 后连续 ping 200 个包，看 <code>mdev</code>（平均偏差）。低于 10ms 算优秀，10–30ms 可接受，超过 50ms 就是拥塞型线路。
+      </p>
+      <pre><code># 晚高峰抖动检查
+ping -c 200 -i 0.5 HK-IEPL-01.example | tail -n 3
+# 关注输出里的 mdev，例如 rtt min/avg/max/mdev = 32.1/34.8/41.2/3.9 ms</code></pre>
+      <p>
+        上面这个 <code>3.9 ms</code> 是专线级别的抖动。同样测试放到中转节点上，正常会看到 30–60ms 的 mdev。
+      </p>
+
+      <h2 id="sdj62-a3">指标三：订阅链接的可用率</h2>
+      <p>
+        订阅链接挂掉是最恶心的故障：节点明明能用，客户端却拉不到新列表。这家机场的订阅域名被墙一次，你就得手动换链接。
+      </p>
+      <p>
+        验证方法：把订阅链接放进一个每 30 分钟跑一次的监控脚本，连续跑 7 天，记录失败次数。低于 1% 是正常，超过 5% 说明订阅域名没有反代保护。
+      </p>
+      <pre><code># 订阅可用率监控（每 30 分钟一次，跑 7 天）
+while true; do
+  code=$(curl -s -o /dev/null -w "%{http_code}" -m 15 "$SUB_URL")
+  echo "$(date -Iseconds) $code" &gt;&gt; sub_health.log
+  sleep 1800
+done</code></pre>
+
+      <h2 id="sdj62-a4">指标四：流量计费口径</h2>
+      <p>
+        同样写「500GB」，有的只算下行，有的上下行都算，有的把直连流量也算进去。后者在开了 TUN 的机器上会飞一样地掉流量。
+      </p>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead><tr><th>计费口径</th><th>500GB 实际可用</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>仅代理流量、仅下行</td><td class="sdj62-num">约 500 GB</td><td>最宽松，常见于成熟机场</td></tr>
+            <tr><td>代理流量上下行双计</td><td class="sdj62-num">约 250 GB</td><td>浏览类场景上下行接近 1:1</td></tr>
+            <tr><td>含直连流量</td><td class="sdj62-num">约 150 GB</td><td>开了 TUN 会迅速见底</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        闪电加速器用的是第一种：只统计经过代理的流量，且只算下行。这一点在控制台的流量明细页里能看到分流统计。
+      </p>
+
+      <h2 id="sdj62-a5">指标五：支付方式与退款政策</h2>
+      <p>
+        支付渠道多的更稳，因为单一渠道被限时还有备选。退款政策要看清是不是「按剩余天数比例退」。只写「一经售出概不退款」的，出问题只能认。
+      </p>
+      <p>
+        实际操作上，先买最短周期试一个月，跑通 <a href="./clash-node-setup.html">Clash 配置</a> 和 <a href="./shadowrocket-tutorial.html">小火箭配置</a> 两套客户端，再决定要不要买年付。
+      </p>
+
+      <h2 id="sdj62-a6">指标六：客服响应速度与专业度</h2>
+      <p>
+        提一个真问题去试探，「订阅 403 怎么处理」。回答「请稍等，帮你看下 token」的是有人值守；回答「重启软件试试」的是模板机器人。深夜能否响应，比白天的响应速度更有参考价值。
+      </p>
+
+      <h2 id="sdj62-a7">六、避坑清单</h2>
+      <ul>
+        <li><strong>永久套餐</strong>：一次性收费、承诺终身，跑路成本最低。</li>
+        <li><strong>节点数堆到两三百个</strong>：多数是同一台机器换不同名字，测速全是绿的但实际一个都跑不动。</li>
+        <li><strong>只在微信群里经营、没有独立控制台</strong>：查流量、改密码都靠人工，出问题找不到人。</li>
+        <li><strong>宣传「不限速不限量」但价格低于 10 元</strong>：物理上不成立。</li>
+      </ul>
+
+      <h2 id="sdj62-a8">七、对照结论</h2>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead><tr><th>指标</th><th>闪电加速器</th><th>判定</th></tr></thead>
+          <tbody>
+            <tr><td>线路类型公开</td><td>IEPL / IPLC / BGP 三类明示</td><td><span class="sdj62-badge sdj62-badge--ok">达标</span></td></tr>
+            <tr><td>峰值抖动</td><td>晚高峰 ±4 ms</td><td><span class="sdj62-badge sdj62-badge--ok">达标</span></td></tr>
+            <tr><td>订阅可用率</td><td>7 天 0 次失败（本机环境）</td><td><span class="sdj62-badge sdj62-badge--ok">达标</span></td></tr>
+            <tr><td>计费口径</td><td>仅代理下行计数</td><td><span class="sdj62-badge sdj62-badge--ok">达标</span></td></tr>
+            <tr><td>支付与退款</td><td>按剩余天数比例退</td><td><span class="sdj62-badge sdj62-badge--mid">中等</span></td></tr>
+            <tr><td>客服响应</td><td>夜间 20 分钟内，模板率低</td><td><span class="sdj62-badge sdj62-badge--ok">达标</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        这份结论只代表我自己的环境和采样周期，你的城市、宽带运营商不同，结果会有偏差。所以最靠谱的办法还是自己跑一遍，脚本都在 <a href="./iplc-airport-review.html">实测那一篇</a> 里。
+      </p>
+
+      <div class="sdj62-cta sdj62-cta--light">
+        <h3>按清单验一遍</h3>
+        <p>闪电加速器提供 3 天试用，六条指标里有五条能在试用期内自己验证完。</p>
+        <div class="sdj62-btnrow">
+          <a class="sdj62-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">注册并领取试用</a>
+          <a class="sdj62-btn sdj62-btn--ghost" href="./faq.html">先看常见问题</a>
+        </div>
+      </div>
+
+    </article>
+
+    <footer class="sdj62-foot">
+      <p>闪电加速器文档站 · sdj-net62.com.cn · 对照样本 6 家，均为自费购买</p>
+      <p>相关阅读：<a href="./index.html">订阅获取指南</a> · <a href="./iplc-airport-review.html">专线实测</a> · <a href="./streaming-unlock.html">流媒体解锁</a> · <a href="./v2rayn-windows-guide.html">v2rayN 配置</a></p>
+      <p>© 2026 sdj-net62.com.cn</p>
+    </footer>
+  </main>
+</div>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

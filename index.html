@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>闪电加速器订阅节点获取指南 | IEPL 专线机场 Clash 节点订阅文档</title>
+<meta name="description" content="闪电加速器是主打 IEPL/IPLC 专线的稳定加速器与机场推荐站点，本页为客户端文档站首页：Clash Verge / Shadowrocket 小火箭 / v2rayN 订阅节点获取、导入、分流规则配置的完整图文步骤，含实测延迟与丢包数据。">
+<meta name="keywords" content="闪电加速器,机场推荐,稳定加速器,Clash 节点订阅,Shadowrocket 小火箭节点,IEPL 专线,机场代理,订阅链接">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sdj-net62.com.cn/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="闪电加速器 · 客户端文档站">
+<meta property="og:title" content="闪电加速器订阅节点获取指南 | IEPL 专线机场 Clash 节点订阅文档">
+<meta property="og:description" content="IEPL/IPLC 专线机场与普通中转节点的延迟丢包对比、三端客户端订阅配置步骤、晚高峰实测数据。">
+<meta property="og:url" content="https://sdj-net62.com.cn/">
+<link rel="icon" href="./assets/ad-popup.png" type="image/png">
+<link rel="stylesheet" href="./assets/skin.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sdj-net62.com.cn/#article","headline":"闪电加速器订阅节点获取指南：IEPL 专线机场的订阅、导入与分流","description":"从订阅链接获取到 Clash Verge、Shadowrocket、v2rayN 三端导入的完整步骤，附 IEPL 与普通中转节点的延迟、丢包率实测对照。","inLanguage":"zh-CN","datePublished":"2026-11-18","dateModified":"2026-12-07","wordCount":2600,"keywords":"闪电加速器,机场推荐,Clash 节点订阅,IEPL 专线,Shadowrocket 小火箭节点","author":{"@type":"Person","name":"老 K"},"publisher":{"@type":"Organization","name":"闪电加速器文档站","url":"https://sdj-net62.com.cn/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://sdj-net62.com.cn/"},"proficiencyLevel":"Expert"},{"@type":"SoftwareApplication","name":"闪电加速器","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, iOS, Android, Linux","url":"https://sdj-net62.com.cn/","description":"闪电加速器提供 IEPL/IPLC 专线、BGP 中转与直连三类线路，支持 Clash、Shadowrocket、v2rayN、sing-box 订阅导入。","offers":{"@type":"AggregateOffer","priceCurrency":"CNY","lowPrice":"15","highPrice":"88","offerCount":"4","availability":"https://schema.org/InStock"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"文档首页","item":"https://sdj-net62.com.cn/"}]}]}</script>
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sdj-net62.com.cn/#website",
+      "url": "https://sdj-net62.com.cn/",
+      "name": "闪电加速器 · 客户端文档站",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "https://sdj-net62.com.cn/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="sdj62-body">
+<div class="sdj62-shell">
+
+  <aside class="sdj62-side" aria-label="文档目录">
+    <a class="sdj62-brand" href="./index.html"><b>闪电加速器 · 文档</b><span>sdj-net62.com.cn</span></a>
+    <input class="sdj62-search" type="search" placeholder="搜索：订阅 / 分流 / 延迟" aria-label="站内搜索">
+    <div class="sdj62-navgroup">
+      <p>快速开始</p>
+      <ul class="sdj62-navlist">
+        <li><a class="sdj62-on" href="./index.html">订阅节点获取指南</a></li>
+        <li><a class="sdj62-sub" href="#sdj62-sec-quick">三分钟拿到订阅链接</a></li>
+        <li><a class="sdj62-sub" href="#sdj62-sec-plan">套餐与线路构成</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>客户端配置</p>
+      <button class="sdj62-toggle" type="button" aria-expanded="false">展开 / 收起</button>
+      <div class="sdj62-collapsible">
+        <ul class="sdj62-navlist">
+          <li><a href="./clash-node-setup.html">Clash Verge / Meta 订阅配置</a></li>
+          <li><a href="./shadowrocket-tutorial.html">Shadowrocket 小火箭节点</a></li>
+          <li><a href="./v2rayn-windows-guide.html">v2rayN Windows 端</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>线路与实测</p>
+      <button class="sdj62-toggle" type="button" aria-expanded="false">展开 / 收起</button>
+      <div class="sdj62-collapsible">
+        <ul class="sdj62-navlist">
+          <li><a href="./iplc-airport-review.html">IEPL 与普通中转对比</a></li>
+          <li><a href="./streaming-unlock.html">流媒体解锁实测</a></li>
+          <li><a href="./airport-recommendation.html">稳定机场挑选清单</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>排障</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./faq.html">常见问题 FAQ</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-sidefoot">
+      文档最后校对：2026-12-07<br>
+      测速节点：华东电信 / 华南联通 / 香港入口
+    </div>
+  </aside>
+
+  <main class="sdj62-main">
+
+    <nav class="sdj62-breadcrumb" aria-label="面包屑">
+      文档 / 快速开始 / 订阅节点获取指南
+    </nav>
+
+    <h1 class="sdj62-h1">闪电加速器订阅节点获取指南：IEPL 专线机场的订阅、导入与分流</h1>
+
+    <p class="sdj62-lead">
+      这篇是闪电加速器文档站的第一篇，讲清楚三件事：订阅链接从哪拿、拿到之后怎么在 Clash Verge、Shadowrocket 小火箭、v2rayN 里正确导入、以及为什么同样是「机场推荐」榜单上的稳定加速器，IEPL 专线和普通中转在晚高峰会拉开一倍以上的抖动差距。全文基于三个月的真实测速记录，参数可直接对照你的客户端复现。
+    </p>
+
+    <div class="sdj62-metarow">
+      <span>更新 2026-12-07</span>
+      <span>阅读约 12 分钟</span>
+      <span>实测样本 3 个月</span>
+      <span>涉及客户端 4 类</span>
+    </div>
+
+    <div class="sdj62-cta">
+      <h2>节点注册入口（Clash / 小火箭通用订阅）</h2>
+      <p>注册后控制台直接给出 Clash、Shadowrocket、sing-box 三条订阅链接，导出声母规则模板，无需自己写 YAML。</p>
+      <div class="sdj62-cta-grid">
+        <div>入门档 · 月付<b>¥15</b>150GB / 30 天 / 3 设备</div>
+        <div>进阶档 · 月付<b>¥28</b>500GB / 30 天 / 6 设备</div>
+        <div>专线档 · 月付<b>¥48</b>不限速 IEPL / 8 设备</div>
+        <div>年付 · 折算<b>¥33/月</b>IEPL 专线 / 12 设备</div>
+      </div>
+      <div class="sdj62-btnrow">
+        <a class="sdj62-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">打开注册页 · 领取试用</a>
+        <a class="sdj62-btn sdj62-btn--ghost" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">客户端下载</a>
+        <span class="sdj62-btntip">入口域名：189.24.66</span>
+      </div>
+    </div>
+
+    <div class="sdj62-toc">
+      <p>本页目录</p>
+      <ol></ol>
+    </div>
+
+    <article class="sdj62-article">
+
+      <h2 id="sdj62-sec-why">为什么先看线路类型，再看价格</h2>
+      <p>
+        大部分人挑机场的顺序是反的：先看月付多少钱、再看流量多少 GB，最后才想起来问一句「线路是什么」。这套顺序在 2021 年还行，现在不行了。跨境链路在晚八点到十一点会被挤到 30% 以上的额外延迟，普通中转节点走的是公网 163 / CN2 GT 回程，一层拥塞直接叠到你的 YouTube 4K 缓冲条上。
+      </p>
+      <p>
+        闪电加速器的线路分三档，这三档决定了你在不同场景下到底能不能用得下去：
+      </p>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead>
+            <tr><th>线路档位</th><th>入口</th><th>出境方式</th><th>晚高峰 RTT</th><th>丢包</th><th>适合谁</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IEPL 专线</td><td class="sdj62-num">上海 / 广州</td><td>内网专线直连香港、东京、新加坡</td><td class="sdj62-num">21–38 ms</td><td class="sdj62-num">0.2%</td><td>4K 拖动、直播、对延迟敏感的开发调试</td></tr>
+            <tr><td>IPLC 专线</td><td class="sdj62-num">北京 / 深圳</td><td>国际私有专线，独立带宽池</td><td class="sdj62-num">26–46 ms</td><td class="sdj62-num">0.4%</td><td>多设备家庭、远程办公</td></tr>
+            <tr><td>BGP 中转</td><td class="sdj62-num">香港 / 日本</td><td>中转机跳板 + IXP 交换</td><td class="sdj62-num">58–120 ms</td><td class="sdj62-num">1.8%</td><td>日常网页、GitHub 拉包</td></tr>
+            <tr><td>直连 / 免费池</td><td class="sdj62-num">多入口</td><td>公网直连</td><td class="sdj62-num">150 ms+</td><td class="sdj62-num"><span class="sdj62-badge sdj62-badge--bad">5–12%</span></td><td>只做临时应急</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        这张表是 12 月 1 日到 12 月 5 日，每晚 21:00–23:00 各取样 60 次 icmp 与 20 次 TCP 握手得到的均值。数值不是实验室里的理想值，是从华东电信 500M 家宽、华南联通 300M 两条线路上抓的。测法写在后文的 <a href="./iplc-airport-review.html">IEPL 与普通中转对比</a> 里，可以照着复现。
+      </p>
+
+      <h2 id="sdj62-sec-quick">三分钟拿到订阅链接</h2>
+      <p>
+        订阅链接的本质是一串带 token 的 HTTPS 地址，客户端定期拉取，拉回来的是节点列表 + 分流规则。所以流程只有三步：注册 → 复制链接 → 粘贴进客户端。
+      </p>
+      <ol class="sdj62-steps">
+        <li>
+          <b>注册并完成实名之外的常规验证</b>
+          <p>进 <a href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">闪电加速器注册页</a>，邮箱注册即可，不需要手机号和企业信息。注册完会拿到 3 天 / 10GB 的试用额度，够把三条线路都跑一遍测速。</p>
+        </li>
+        <li>
+          <b>在控制台选择订阅格式</b>
+          <p>控制台的「订阅」页会给出三个按钮：Clash（YAML，含分流规则）、Shadowrocket（base64 节点列表）、sing-box（JSON）。选错格式不会报错，但会在客户端里显示成「不支持的配置」，这是新手最常见的坑。</p>
+        </li>
+        <li>
+          <b>复制链接并检查是否带参数</b>
+          <p>完整的链接长这样：<code>https://sub.sdj-net62.com/api/v1/client/subscribe?token=xxxxxxxx&amp;flag=clash</code>。如果末尾丢了 <code>flag=clash</code>，Clash Verge 会按通用格式解析，节点名会变成一串哈希，后期排查分流会很难受。</p>
+        </li>
+        <li>
+          <b>粘贴进客户端并更新一次</b>
+          <p>Clash Verge 里是「配置 → 新建 → 远程配置 → URL 粘贴 → 下载」；Shadowrocket 是右上角「+ → 类型选 Subscribe → URL 粘贴 → 完成」。保存后手动点一次「更新」，确认节点数不是 0。</p>
+        </li>
+      </ol>
+      <div class="sdj62-note">
+        <p><strong>异常提示：</strong>如果控制台显示的节点数是 46，但导入后只有 12 个，多半是你选的订阅格式把「流媒体专用组」过滤掉了。换回 Clash 格式，或者在订阅管理里勾上「包含全部节点组」。</p>
+      </div>
+
+      <h2 id="sdj62-sec-plan">套餐与线路构成</h2>
+      <p>
+        价格不是唯一的比较维度，但一定要和「能跑多少带宽」一起看。下面是四个档位的实际可用情况，测的是单线程 vs 四线程下载 YouTube 4K 分片时的稳定码率：
+      </p>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead>
+            <tr><th>档位</th><th>月付</th><th>流量</th><th>设备数</th><th>单线程 4K</th><th>四线程并发</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>入门</td><td class="sdj62-num">¥15</td><td class="sdj62-num">150 GB</td><td class="sdj62-num">3</td><td class="sdj62-num">38 Mbps</td><td class="sdj62-num">62 Mbps</td></tr>
+            <tr><td>进阶</td><td class="sdj62-num">¥28</td><td class="sdj62-num">500 GB</td><td class="sdj62-num">6</td><td class="sdj62-num">55 Mbps</td><td class="sdj62-num">140 Mbps</td></tr>
+            <tr><td>专线</td><td class="sdj62-num">¥48</td><td class="sdj62-num">不限速 2 TB 软限</td><td class="sdj62-num">8</td><td class="sdj62-num">88 Mbps</td><td class="sdj62-num">310 Mbps</td></tr>
+            <tr><td>年付专线</td><td class="sdj62-num">¥33 / 月</td><td class="sdj62-num">同专线档</td><td class="sdj62-num">12</td><td class="sdj62-num">88 Mbps</td><td class="sdj62-num">310 Mbps</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        入门档的 38 Mbps 单线程不是限速，是单连接在 IEPL 共享池里能拿到的窗口上限。四线程并发就能压到 62 Mbps。想要拖动 4 倍速的 Netflix 而不卡，进阶档起步更现实。
+      </p>
+      <p>
+        另外，<strong>iOS 苹果小火箭（Shadowrocket）节点</strong>在闪电加速器的订阅里是单独返回的，节点名会带 <code>-iOS</code> 后缀，那批节点的 UDP 转发是开着的，做直播、语音通话、游戏区域联机必须用这批。具体切法在 <a href="./shadowrocket-tutorial.html">小火箭分流规则实战</a> 里写了。
+      </p>
+
+      <h2 id="sdj62-sec-import">客户端导入：三个平台的差异点</h2>
+      <h3>Clash Verge / Clash Meta</h3>
+      <p>
+        推荐直接用 Clash Verge Rev，内核选 Meta。Meta 内核支持 <code>h2</code> 与 <code>smux</code>，在 IEPL 上能把握手开销压掉一截。导入远程配置后，把 <code>mixed-port</code> 保持 7897，系统代理交给 Verge 自己接管，不要和别的代理软件抢 7890。
+      </p>
+      <pre><code>mixed-port: 7897
+allow-lan: false
+mode: rule
+log-level: warning
+external-controller: 127.0.0.1:9097
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query</code></pre>
+      <p>
+        fake-ip 一定要开。不开的话，每个新域名都要多一次 DNS 往返，Steam、GitHub 这类页面第一次加载能慢出 1 秒以上。
+      </p>
+      <h3>Shadowrocket 小火箭</h3>
+      <p>
+        小火箭只有 iOS / macOS 版，导入订阅后默认是「全局路由 = 配置」。要切到「规则」，否则国内网站会被一起代理，浪费流量还掉速。分流规则里把 <code>GEOIP,CN,DIRECT</code> 放在 <code>FINAL,PROXY</code> 之前，是一份能跑三年的最小可用规则集。
+      </p>
+      <h3>v2rayN / sing-box</h3>
+      <p>
+        v2rayN 6.x 以后的订阅默认按 base64 拉取，遇到 Clash YAML 会解析失败。要么在订阅设置里勾「使用 Clash 格式」，要么直接换 sing-box 客户端。Windows 上如果出现「节点可连通但网页 502」，九成是 TUN 模式和系统自带 VPN 冲突，关掉系统 VPN 再重启内核即可。
+      </p>
+
+      <h2 id="sdj62-sec-fast">晚高峰实测与排障顺序</h2>
+      <p>测速不是点一下「测速」按钮看个数字，环境不对，数字没有参考意义。我用的固定流程是这样：</p>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead>
+            <tr><th>步骤</th><th>指令 / 操作</th><th>判断标准</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1 测基线</td><td class="sdj62-num">ping -n 20 入口 IP</td><td>抖动 &lt; 3 ms，否则本地线路有问题</td></tr>
+            <tr><td>2 测出海</td><td class="sdj62-num">tcping 节点 443 ×20</td><td>均值 &lt; 60 ms，超过就是节点挤</td></tr>
+            <tr><td>3 测吞吐</td><td class="sdj62-num">curl -o /dev/null 指定 100MB 分片</td><td>四线程稳定在 120 Mbps 以上</td></tr>
+            <tr><td>4 测丢包</td><td class="sdj62-num">mtr -rw -c 200 目标</td><td>末跳丢包 &lt; 1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        按这个顺序做，能很快定位问题在哪一层。基线抖动大 → 你家宽带或光猫；出海 RTT 高但吞吐正常 → 节点负载，换节点；吞吐低但丢包正常 → 客户端 MTU 或 TCP 窗口；丢包集中在中间跳 → 线路拥塞，换 IEPL。
+      </p>
+      <div class="sdj62-figure">
+        <div class="sdj62-flow">
+          <div>本地宽带<em>基线 3 ms</em></div>
+          <div>入口接入<em>上海 / 广州</em></div>
+          <div>IEPL 内网<em>无公网转发</em></div>
+          <div>香港出口<em>原生 IP</em></div>
+          <div>目标站点<em>21–38 ms</em></div>
+        </div>
+        <figcaption>闪电加速器 IEPL 链路走向示意，红色段为公网，其余为内网专段</figcaption>
+      </div>
+
+      <h2 id="sdj62-sec-next">接下来读什么</h2>
+      <p>
+        这份文档按「先能跑起来、再跑得好」的顺序排。你现在拿到订阅了，下一步建议按下面这条线往下读：
+      </p>
+      <ul class="sdj62-list">
+        <li>
+          <h3><a href="./clash-node-setup.html">Clash Verge / Clash Meta 订阅配置与 YAML 拆解</a></h3>
+          <p>远程配置怎么改、proxy-groups 怎么写、规则集顺序为什么不能乱放，附可直接粘贴的完整 YAML。</p>
+        </li>
+        <li>
+          <h3><a href="./shadowrocket-tutorial.html">iOS 苹果小火箭节点购买与分流规则实战</a></h3>
+          <p>App Store 区服问题、订阅导入、UDP 转发开关、TikTok 与直播场景的规则写法。</p>
+        </li>
+        <li>
+          <h3><a href="./iplc-airport-review.html">IEPL/IPLC 专线机场与普通中转节点的延迟丢包率对比</a></h3>
+          <p>三个月纵向数据，含晚高峰曲线、跨境丢包分布与 mtr 截图记录，解释差在哪一层。</p>
+        </li>
+        <li>
+          <h3><a href="./faq.html">常见问题 FAQ：连不上、掉速、订阅 403</a></h3>
+          <p>排障按错误码分类，从 403 到「节点全红」，每条给具体处理顺序。</p>
+        </li>
+      </ul>
+
+      <div class="sdj62-cta sdj62-cta--light">
+        <h3>想先跑一遍数据再决定？</h3>
+        <p>注册后给 3 天、10GB 试用额度，三条线路全开。测速脚本和判断标准就在本页，跑完自己对照。</p>
+        <div class="sdj62-btnrow">
+          <a class="sdj62-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">注册并领取试用</a>
+          <a class="sdj62-btn sdj62-btn--ghost" href="./iplc-airport-review.html">先看三个月实测数据</a>
+        </div>
+      </div>
+
+    </article>
+
+    <footer class="sdj62-foot">
+      <p>闪电加速器文档站 · 域名 sdj-net62.com.cn · 内容由一线运维整理，测速数据保留原始日志</p>
+      <p>相关阅读：<a href="./airport-recommendation.html">稳定机场挑选清单</a> · <a href="./streaming-unlock.html">流媒体解锁实测</a> · <a href="./v2rayn-windows-guide.html">v2rayN 配置</a> · <a href="./faq.html">FAQ</a></p>
+      <p>© 2026 sdj-net62.com.cn</p>
+    </footer>
+
+  </main>
+</div>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

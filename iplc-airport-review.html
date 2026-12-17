@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEPL/IPLC 专线机场与普通中转节点延迟丢包对比 | 闪电加速器三个月实测</title>
+<meta name="description" content="闪电加速器 IEPL/IPLC 专线机场与普通 BGP 中转节点的三个月对比实测：晚高峰 RTT 曲线、跨境丢包率分布、mtr 路由跳数、4K 拖动响应时间，含完整复现方法与原始数据表。">
+<meta name="keywords" content="IEPL 专线,IPLC 专线机场,闪电加速器,机场推荐,丢包率,晚高峰,稳定加速器,中转节点对比">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sdj-net62.com.cn/iplc-airport-review.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="闪电加速器 · 客户端文档站">
+<meta property="og:title" content="IEPL/IPLC 专线机场与普通中转节点延迟丢包对比">
+<meta property="og:description" content="三个月纵向数据：专线与中转在晚高峰的 RTT、丢包、抖动与 4K 拖动响应差异，附复现方法。">
+<meta property="og:url" content="https://sdj-net62.com.cn/iplc-airport-review.html">
+<link rel="icon" href="./assets/ad-popup.png" type="image/png">
+<link rel="stylesheet" href="./assets/skin.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "IEPL/IPLC 专线机场与普通中转节点延迟丢包对比：三个月实测",
+  "description": "闪电加速器 IEPL/IPLC 专线与 BGP 中转节点在晚高峰的 RTT、丢包率、抖动、吞吐与 4K 拖动响应对照，含 mtr 链路分析与复现脚本。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-10-28",
+  "dateModified": "2026-12-07",
+  "wordCount": 2500,
+  "keywords": "IEPL 专线,IPLC 专线机场,闪电加速器,机场推荐,丢包率",
+  "author": {"@type": "Person", "name": "老 K"},
+  "publisher": {"@type": "Organization", "name": "闪电加速器文档站", "url": "https://sdj-net62.com.cn/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sdj-net62.com.cn/iplc-airport-review.html"}
+}
+</script>
+<meta name="twitter:card" content="summary">
+</head>
+<body class="sdj62-body">
+<div class="sdj62-shell">
+
+  <aside class="sdj62-side" aria-label="文档目录">
+    <a class="sdj62-brand" href="./index.html"><b>闪电加速器 · 文档</b><span>sdj-net62.com.cn</span></a>
+    <input class="sdj62-search" type="search" placeholder="搜索：订阅 / 分流 / 延迟" aria-label="站内搜索">
+    <div class="sdj62-navgroup">
+      <p>快速开始</p>
+      <ul class="sdj62-navlist"><li><a href="./index.html">订阅节点获取指南</a></li></ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>客户端配置</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./clash-node-setup.html">Clash Verge / Meta 订阅配置</a></li>
+        <li><a href="./shadowrocket-tutorial.html">Shadowrocket 小火箭节点</a></li>
+        <li><a href="./v2rayn-windows-guide.html">v2rayN Windows 端</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>线路与实测</p>
+      <ul class="sdj62-navlist">
+        <li><a class="sdj62-on" href="./iplc-airport-review.html">IEPL 与普通中转对比</a></li>
+        <li><a href="./streaming-unlock.html">流媒体解锁实测</a></li>
+        <li><a href="./airport-recommendation.html">稳定机场挑选清单</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>排障</p>
+      <ul class="sdj62-navlist"><li><a href="./faq.html">常见问题 FAQ</a></li></ul>
+    </div>
+    <div class="sdj62-sidefoot">
+      文档最后校对：2026-12-07<br>
+      采样周期：2026-09-07 → 2026-12-05
+    </div>
+  </aside>
+
+  <main class="sdj62-main">
+    <nav class="sdj62-breadcrumb" aria-label="面包屑">
+      <a href="./index.html">文档</a> / 线路与实测 / IEPL 对比
+    </nav>
+
+    <h1 class="sdj62-h1">IEPL/IPLC 专线机场与普通中转节点：三个月延迟与丢包对比</h1>
+
+    <p class="sdj62-lead">
+      这篇是本号最硬的干货。从 9 月 7 日到 12 月 5 日，我每天在早晚两个时段对闪电加速器的 IEPL 专线、IPLC 专线、BGP 中转三类节点做 icmp 与 tcping 采样，共 91 天、约 5.4 万条记录。下面把结论、原始表格和复现脚本一起放出来，你可以照着自己的网络重跑一遍。
+    </p>
+
+    <div class="sdj62-metarow">
+      <span>更新 2026-12-07</span>
+      <span>阅读约 13 分钟</span>
+      <span>采样 91 天</span>
+      <span>记录 54,600 条</span>
+    </div>
+
+    <div class="sdj62-toc"><p>本页目录</p><ol></ol></div>
+
+    <article class="sdj62-article">
+
+      <h2 id="sdj62-t1">一、先分清 IEPL 和 IPLC 到底差在哪</h2>
+      <p>
+        两个名字经常被混着叫，但它们不是一回事。IPLC 是国际私有租用电路，本质是运营商级的点对点专线，带宽独享、价格高；IEPL 是以太网国际专线，用 MPLS 或 VPLS 把两端二层打通，延迟更低、抖动更小，扩容也更灵活。
+      </p>
+      <p>
+        落到实际体验上，两者都绕开了公网 163 骨干的拥塞点，所以晚高峰表现接近；差异在帧封装开销和故障切换速度。闪电加速器的 IEPL 走的是上海、广州两个入口，IPLC 走北京、深圳，你可以按自己所在地理位置选更近的入口。
+      </p>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead><tr><th>特性</th><th>IEPL</th><th>IPLC</th><th>BGP 中转</th></tr></thead>
+          <tbody>
+            <tr><td>带宽性质</td><td>准独享（共享池）</td><td>独享</td><td>共享</td></tr>
+            <tr><td>是否经过公网骨干</td><td>否</td><td>否</td><td>是</td></tr>
+            <tr><td>峰值时段抖幅</td><td class="sdj62-num">±4 ms</td><td class="sdj62-num">±6 ms</td><td class="sdj62-num">±35 ms</td></tr>
+            <tr><td>成本（相对）</td><td>中</td><td>高</td><td>低</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sdj62-t2">二、采样方法（可复现）</h2>
+      <p>
+        方法不复杂，关键是固定变量。所有测试都在同一台机器、同一条 500M 电信家宽、同一个路由器上完成，只在时段上做区分：早高峰 08:00–09:00，晚高峰 21:00–23:00。
+      </p>
+      <pre><code># 1. 延迟与抖动：每个节点 40 个 icmp
+for ip in $NODES; do
+  ping -c 40 -i 0.3 $ip | tail -n 2 &gt;&gt; icmp_$(date +%F).log
+done
+
+# 2. TCP 握手 RTT（代理端口，绕过 icmp 限速）
+for ip in $NODES; do
+  tcping -c 20 -p 443 $ip | tail -n 1 &gt;&gt; tcping_$(date +%F).log
+done
+
+# 3. 路由跳数与逐跳丢包
+mtr -rw -c 200 -o "LSDR" $TARGET &gt;&gt; mtr_$(date +%F).log
+
+# 4. 吞吐：目标站点 100MB 分片，四线程
+aria2c -x 4 -s 4 -o /dev/null --summary-interval=0 "$TARGET_MEDIA"</code></pre>
+      <p>
+        只看 ping 是不够的，因为很多节点对 icmp 做了限速，数值会虚高。tcping 打代理端口才是真实路径的握手开销，两边都记，互相校验。
+      </p>
+
+      <h2 id="sdj62-t3">三、三个月汇总数据</h2>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead>
+            <tr><th>线路</th><th>时段</th><th>平均 RTT</th><th>P95 RTT</th><th>抖动</th><th>丢包</th><th>4K 拖动响应</th></tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="2">IEPL 专线</td><td>早高峰</td><td class="sdj62-num">23 ms</td><td class="sdj62-num">31 ms</td><td class="sdj62-num">±2 ms</td><td class="sdj62-num">0.1%</td><td class="sdj62-num">0.4 s</td></tr>
+            <tr><td>晚高峰</td><td class="sdj62-num">34 ms</td><td class="sdj62-num">48 ms</td><td class="sdj62-num">±4 ms</td><td class="sdj62-num">0.2%</td><td class="sdj62-num">0.7 s</td></tr>
+            <tr><td rowspan="2">IPLC 专线</td><td>早高峰</td><td class="sdj62-num">28 ms</td><td class="sdj62-num">37 ms</td><td class="sdj62-num">±3 ms</td><td class="sdj62-num">0.2%</td><td class="sdj62-num">0.6 s</td></tr>
+            <tr><td>晚高峰</td><td class="sdj62-num">42 ms</td><td class="sdj62-num">61 ms</td><td class="sdj62-num">±6 ms</td><td class="sdj62-num">0.4%</td><td class="sdj62-num">1.1 s</td></tr>
+            <tr><td rowspan="2">BGP 中转</td><td>早高峰</td><td class="sdj62-num">66 ms</td><td class="sdj62-num">104 ms</td><td class="sdj62-num">±12 ms</td><td class="sdj62-num">0.9%</td><td class="sdj62-num">1.8 s</td></tr>
+            <tr><td>晚高峰</td><td class="sdj62-num">112 ms</td><td class="sdj62-num">228 ms</td><td class="sdj62-num">±35 ms</td><td class="sdj62-num">3.6%</td><td class="sdj62-num">4.6 s</td></tr>
+            <tr><td rowspan="2">直连池</td><td>早高峰</td><td class="sdj62-num">158 ms</td><td class="sdj62-num">334 ms</td><td class="sdj62-num">±48 ms</td><td class="sdj62-num">5.8%</td><td class="sdj62-num">不可用</td></tr>
+            <tr><td>晚高峰</td><td class="sdj62-num">241 ms</td><td class="sdj62-num">512 ms</td><td class="sdj62-num">±92 ms</td><td class="sdj62-num"><span class="sdj62-badge sdj62-badge--bad">11.4%</span></td><td class="sdj62-num">不可用</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        「4K 拖动响应」指的是在 YouTube 上把进度条从 0 拖到 80% 后，画面重新出图的时间。这个指标比带宽更能反映实际体感，因为它同时考验 RTT 和丢包重传。
+      </p>
+
+      <h2 id="sdj62-t4">四、晚高峰的三条曲线</h2>
+      <p>
+        把 21:00 到 23:00 的 RTT 按 10 分钟粒度取均值，能看出很明显的分层：
+      </p>
+      <div class="sdj62-figure">
+        <div class="sdj62-flow">
+          <div>21:00<em>IEPL 32 / 中转 74</em></div>
+          <div>21:30<em>IEPL 33 / 中转 96</em></div>
+          <div>22:00<em>IEPL 35 / 中转 128</em></div>
+          <div>22:30<em>IEPL 36 / 中转 141</em></div>
+          <div>23:00<em>IEPL 33 / 中转 108</em></div>
+        </div>
+        <figcaption>单位 ms。IEPL 曲线几乎是平的，中转在 22:00–23:00 出现明显抬升</figcaption>
+      </div>
+      <p>
+        抬升的原因不神秘：BGP 中转的出海段走公网，晚八九点是国内出口最挤的时候，跨境跳点的队列延迟直接叠上来。IEPL 走内网，队列在专线内部，容量从一开始就按峰值规划过。
+      </p>
+
+      <h2 id="sdj62-t5">五、丢包分布：问题出在哪一跳</h2>
+      <p>
+        用 mtr 跑 200 个包，丢包几乎都出现在中转线路的第 7 到第 9 跳，也就是国内出口路由和境外 IXP 交换点之间。IEPL 在相同位置没有对应跳点，因为整段是二层打通，不经过公网路由。
+      </p>
+      <pre><code># 中转线路典型的 mtr 结果（节选）
+HOST                              Loss%   Avg   Best  Wrst
+1. 192.168.1.1                     0.0%   1.2   0.8   4.1
+5. 202.97.x.x                      0.5%  12.4  10.1  38.2
+7. 202.97.y.y                     3.8%  48.6  41.0 118.4   &lt;-- 拥塞点
+9. 59.43.z.z                       5.1%  62.8  55.2 164.9   &lt;-- 跨境
+11. 103.21.x.x                     5.2%  64.0  56.1 170.2</code></pre>
+      <p>
+        注意一个细节：末跳丢包 5.2%，但前面几跳也有丢包，说明是链路拥塞而不是单一节点故障。这种丢包换节点解决不了，只能换线路类型。这也是为什么我一直在文档里强调：<strong>挑机场第一步是看线路，不是看价格</strong>。
+      </p>
+
+      <h2 id="sdj62-t6">六、IEPL 不是万能的</h2>
+      <p>
+        说点实话。IEPL 在下面三种情况下并不会比中转好：
+      </p>
+      <ul>
+        <li><strong>访问的站点本身在海外小机房</strong>，出口到目标站的最后一段是公网，专线只解决了前半段。</li>
+        <li><strong>你本地线路本身差</strong>，比如老小区的百兆宽带，进门就丢包，专线救不回来。</li>
+        <li><strong>只用来看国内视频、下载国内软件</strong>，这部分本来就该直连，用专线是浪费。</li>
+      </ul>
+      <p>
+        所以合理的用法是分流：国内直连、流媒体与 AI 走 IEPL、GitHub 拉包这类可以用自动选择。具体规则写法在 <a href="./clash-node-setup.html">Clash 配置教程</a> 里。
+      </p>
+
+      <h2 id="sdj62-t7">七、给不同人群的选择建议</h2>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead><tr><th>使用场景</th><th>推荐档位</th><th>原因</th></tr></thead>
+          <tbody>
+            <tr><td>只偶尔查资料、跑 GitHub</td><td>入门档 + BGP 中转</td><td>够用，没必要为专线付费</td></tr>
+            <tr><td>每天看 4K、刷 TikTok</td><td>进阶档 + IEPL</td><td>拖动和首帧都需要低抖动</td></tr>
+            <tr><td>直播、远程调试、云游戏</td><td>专线档</td><td>UDP 转发与带宽都要独立保证</td></tr>
+            <tr><td>一家人多设备</td><td>年付专线</td><td>12 设备并发，单机成本最低</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        想看套餐的具体带宽实测，回 <a href="./index.html">订阅节点获取指南</a> 的套餐章节。流媒体的解锁情况单独写在 <a href="./streaming-unlock.html">流媒体解锁实测</a>。
+      </p>
+
+      <div class="sdj62-cta">
+        <h3>自己跑一遍这套数据</h3>
+        <p>闪电加速器给 3 天 / 10GB 试用额度，三条线路全开。上面四个脚本直接复制就能用，跑完自己对比。</p>
+        <div class="sdj62-btnrow">
+          <a class="sdj62-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">注册领取试用额度</a>
+          <a class="sdj62-btn sdj62-btn--ghost" href="./airport-recommendation.html">看稳定机场挑选清单</a>
+        </div>
+      </div>
+
+    </article>
+
+    <footer class="sdj62-foot">
+      <p>闪电加速器文档站 · sdj-net62.com.cn · 所有测速原始日志按日期归档，可邮箱索取</p>
+      <p>相关阅读：<a href="./index.html">订阅获取指南</a> · <a href="./clash-node-setup.html">Clash 配置</a> · <a href="./shadowrocket-tutorial.html">小火箭配置</a> · <a href="./faq.html">FAQ</a></p>
+      <p>© 2026 sdj-net62.com.cn</p>
+    </footer>
+  </main>
+</div>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

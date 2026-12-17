@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadowrocket 小火箭节点购买与分流规则实战 | 闪电加速器 iOS 配置</title>
+<meta name="description" content="iOS 苹果 Shadowrocket 小火箭节点购买与配置实战：App Store 区服选择、闪电加速器订阅导入、UDP 转发开关、分流规则写法、TikTok 与直播场景延迟优化。">
+<meta name="keywords" content="Shadowrocket 小火箭节点,闪电加速器,iOS 加速器,机场推荐,小火箭分流规则,稳定加速器">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sdj-net62.com.cn/shadowrocket-tutorial.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="闪电加速器 · 客户端文档站">
+<meta property="og:title" content="Shadowrocket 小火箭节点购买与分流规则实战">
+<meta property="og:description" content="小火箭订阅导入、UDP 转发、分流规则与直播场景延迟优化，iPhone 实测 412ms 降到 84ms 的过程。">
+<meta property="og:url" content="https://sdj-net62.com.cn/shadowrocket-tutorial.html">
+<link rel="icon" href="./assets/ad-popup.png" type="image/png">
+<link rel="stylesheet" href="./assets/skin.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Shadowrocket 小火箭节点购买与分流规则实战",
+  "description": "iOS 端 Shadowrocket 订阅导入、UDP 转发、分流规则写法与直播场景延迟优化步骤，附实测数据。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-12-05",
+  "wordCount": 2100,
+  "keywords": "Shadowrocket 小火箭节点,闪电加速器,iOS 加速器,机场推荐",
+  "author": {"@type": "Person", "name": "阿陆"},
+  "publisher": {"@type": "Organization", "name": "闪电加速器文档站", "url": "https://sdj-net62.com.cn/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sdj-net62.com.cn/shadowrocket-tutorial.html"}
+}
+</script>
+<meta name="twitter:card" content="summary">
+</head>
+<body class="sdj62-body">
+<div class="sdj62-shell">
+
+  <aside class="sdj62-side" aria-label="文档目录">
+    <a class="sdj62-brand" href="./index.html"><b>闪电加速器 · 文档</b><span>sdj-net62.com.cn</span></a>
+    <input class="sdj62-search" type="search" placeholder="搜索：订阅 / 分流 / 延迟" aria-label="站内搜索">
+    <div class="sdj62-navgroup">
+      <p>快速开始</p>
+      <ul class="sdj62-navlist"><li><a href="./index.html">订阅节点获取指南</a></li></ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>客户端配置</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./clash-node-setup.html">Clash Verge / Meta 订阅配置</a></li>
+        <li><a class="sdj62-on" href="./shadowrocket-tutorial.html">Shadowrocket 小火箭节点</a></li>
+        <li><a href="./v2rayn-windows-guide.html">v2rayN Windows 端</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>线路与实测</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./iplc-airport-review.html">IEPL 与普通中转对比</a></li>
+        <li><a href="./streaming-unlock.html">流媒体解锁实测</a></li>
+        <li><a href="./airport-recommendation.html">稳定机场挑选清单</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>排障</p>
+      <ul class="sdj62-navlist"><li><a href="./faq.html">常见问题 FAQ</a></li></ul>
+    </div>
+    <div class="sdj62-sidefoot">
+      文档最后校对：2026-12-05<br>
+      测试机型：iPhone 15 / iOS 18.2
+    </div>
+  </aside>
+
+  <main class="sdj62-main">
+    <nav class="sdj62-breadcrumb" aria-label="面包屑">
+      <a href="./index.html">文档</a> / 客户端配置 / Shadowrocket
+    </nav>
+
+    <h1 class="sdj62-h1">Shadowrocket 小火箭节点购买与分流规则实战</h1>
+
+    <p class="sdj62-lead">
+      苹果端能用、稳定、规则又够细的客户端就那么几个，Shadowrocket 小火箭是绕不开的那个。这篇讲三件事：小火箭的购买与区服问题怎么处理、闪电加速器的订阅怎么导进去并且把 UDP 转发打开、分流规则怎么写才能在刷 TikTok 和开直播的时候不掉帧。
+    </p>
+
+    <div class="sdj62-metarow">
+      <span>更新 2026-12-05</span>
+      <span>阅读约 9 分钟</span>
+      <span>iPhone 15 / iOS 18.2</span>
+      <span>实测延迟 84ms</span>
+    </div>
+
+    <div class="sdj62-toc"><p>本页目录</p><ol></ol></div>
+
+    <article class="sdj62-article">
+
+      <h2 id="sdj62-r1">一、先把区服问题解决掉</h2>
+      <p>
+        小火箭在国区 App Store 已经下架很久了，现在的常规做法是用非美区账号（美区、港区都行）购买。这里有个坑：很多人买了账号却发现「无法在此地区使用」，原因是账号的账单地址还挂在国区。
+      </p>
+      <ol class="sdj62-steps">
+        <li><b>准备一个海外 Apple ID</b><p>只用来下载客户端，不要和 iCloud 主账号混用。App Store 里退出登录，单独登录这个账号即可。</p></li>
+        <li><b>账单信息填真实邮编格式</b><p>美国区可以用免税州的邮编，比如俄勒冈的 97204。付款方式选「无」，用礼品卡充值后购买。价格 2.99 美元，一次性买断。</p></li>
+        <li><b>下载后切回主账号</b><p>小火箭是买断制，切回主账号不影响使用，也不用担心更新。切回后别删 App，删了要重新登录买过的账号才能下。</p></li>
+      </ol>
+      <div class="sdj62-note">
+        <p>iOS 17 之后「描述文件 / VPN 配置」里会出现多条小火箭条目。清理多余条目在 设置 → 通用 → VPN 与设备管理 里删，删完再重开，否则会出现「已连接但全部超时」。</p>
+      </div>
+
+      <h2 id="sdj62-r2">二、导入闪电加速器的节点订阅</h2>
+      <p>
+        闪电加速器的控制台给三个格式。iOS 上选 <strong>Shadowrocket</strong> 那条，返回的是 base64 编码的节点列表，体积小，导入快。导入路径：小火箭首页右上角 <code>+</code> → 类型 <code>Subscribe</code> → URL 粘贴 → 保存 → 回到首页左滑更新。
+      </p>
+      <p>
+        更新完列表里会出现几十个节点，名字带 <code>-iOS</code> 后缀的就是给小火箭用的那批，特点有两个：UDP 转发开着、支持 <code>hysteria2</code>。如果你只导入了普通节点，开直播会大概率卡在「正在连接」。
+      </p>
+
+      <h3>UDP 转发必须手动开</h3>
+      <p>
+        小火箭默认的 UDP 是关闭的。路径：节点详情 → <code>UDP</code> 开关打开。开了之后微信语音、Discord 通话、游戏联机、直播推流才会走代理通道。这个开关一次设置全局生效，不需要逐个节点改。
+      </p>
+
+      <h2 id="sdj62-r3">三、全局路由四个档位怎么选</h2>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead><tr><th>档位</th><th>行为</th><th>什么时候用</th></tr></thead>
+          <tbody>
+            <tr><td>配置（规则）</td><td>按分流规则走</td><td>日常唯一正确选项</td></tr>
+            <tr><td>代理</td><td>全部流量走代理</td><td>调试、临时访问国内被限站点</td></tr>
+            <tr><td>直连</td><td>全部不走代理</td><td>省电、测本地网络</td></tr>
+            <tr><td>全局路由</td><td>按目标自动切换</td><td>不建议，效果不稳定</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        「代理」模式看起来省事，但会把你刷抖音、点外卖的流量也送出国，一来耗流量，二来很多国内 App 会识别出海外 IP 触发风控。日常就留在「配置」。
+      </p>
+
+      <h2 id="sdj62-r4">四、一份能跑三年的分流规则</h2>
+      <p>
+        小火箭支持直接粘贴规则文本，也支持导入配置文件。下面这份是我自己的配置，按「本地 → 国内 → 指定域名 → 兜底」的顺序排，规则量不大，但覆盖了 90% 的场景：
+      </p>
+      <pre><code>[General]
+bypass-system = true
+skip-proxy = 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local
+dns-server = 223.5.5.5, 119.29.29.29, 1.1.1.1
+tun-excluded-routes = 192.168.0.0/16
+
+[Rule]
+# 1. 局域网直连
+IP-CIDR,192.168.0.0/16,DIRECT
+IP-CIDR,10.0.0.0/8,DIRECT
+# 2. 国内站点与域名直连
+DOMAIN-SUFFIX,cn,DIRECT
+USER-AGENT,%E5%BE%AE%E4%BF%A1*,DIRECT
+# 3. 流媒体固定区域（走 IEPL 香港）
+DOMAIN-SUFFIX,netflix.com,PROXY
+DOMAIN-SUFFIX,nflxvideo.net,PROXY
+DOMAIN-SUFFIX,tiktokv.com,PROXY
+DOMAIN-SUFFIX,disneyplus.com,PROXY
+# 4. AI 站点走稳定 IP
+DOMAIN-SUFFIX,openai.com,PROXY
+DOMAIN-SUFFIX,chatgpt.com,PROXY
+# 5. 国内地址直连（放在最后，减少 DNS 解析次数）
+GEOIP,CN,DIRECT
+FINAL,PROXY</code></pre>
+      <p>
+        关键点：<code>GEOIP,CN</code> 放在流媒体规则后面。放前面的话，Netflix 的 CDN 一旦解析到国内节点，就会直接判定直连，结果是「能打开页面但一直转圈」。
+      </p>
+
+      <h2 id="sdj62-r5">五、直播和 TikTok 的延迟实测</h2>
+      <p>
+        这一节给数据。测试场景：iPhone 15 连 5GHz WiFi（家宽 500M 电信），用 TikTok 直播推流 1080p，记录首帧延迟和 20 分钟内的卡顿次数。三组对照：
+      </p>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead><tr><th>配置</th><th>首帧延迟</th><th>20 分钟卡顿</th><th>平均 RTT</th><th>丢包</th></tr></thead>
+          <tbody>
+            <tr><td>BGP 中转 + UDP 关</td><td class="sdj62-num">412 ms</td><td class="sdj62-num">14 次</td><td class="sdj62-num">118 ms</td><td class="sdj62-num">4.1%</td></tr>
+            <tr><td>BGP 中转 + UDP 开</td><td class="sdj62-num">260 ms</td><td class="sdj62-num">6 次</td><td class="sdj62-num">96 ms</td><td class="sdj62-num">2.3%</td></tr>
+            <tr><td>IEPL 专线 + UDP 开</td><td class="sdj62-num"><span class="sdj62-badge sdj62-badge--ok">84 ms</span></td><td class="sdj62-num">0 次</td><td class="sdj62-num">31 ms</td><td class="sdj62-num">0.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        结论很直白：UDP 转发从关到开，首帧延迟能砍掉三分之一；线路从中转换专线，再砍掉三分之二。两个改动叠加才有 84 ms 这个数字。这也解释了为什么很多人在朋友圈抱怨「小火箭直播卡」，其实卡在 UDP 没开，不是机场的问题。
+      </p>
+
+      <h2 id="sdj62-r6">六、iPhone 上的省电与保活</h2>
+      <p>
+        小火箭在后台会被系统挂起，导致「手机锁屏一会儿就断流」。处理方法：
+      </p>
+      <ul>
+        <li>设置 → 小火箭 → 打开「后台 App 刷新」，关闭「低电量模式」对小火箭的限制。</li>
+        <li>iOS 设置 → 电池 → 检查是否开了「优化充电」，这个选项和代理无关，但会让人误判为断流。</li>
+        <li>如果用的是蜂窝网络，把小火箭加到「无线数据」白名单，避免系统在低信号时把它掐掉。</li>
+      </ul>
+
+      <h2 id="sdj62-r7">七、一份检查清单</h2>
+      <div class="sdj62-figure">
+        <div class="sdj62-flow">
+          <div>订阅导入<em>Subscribe</em></div>
+          <div>UDP 开启<em>节点详情</em></div>
+          <div>规则模式<em>配置</em></div>
+          <div>选 IEPL 节点<em>-iOS 后缀</em></div>
+          <div>验证<em>OpenAI + 直播</em></div>
+        </div>
+        <figcaption>小火箭从导入到可用的最短路径，五步都做完才算配置完成</figcaption>
+      </div>
+      <p>
+        Windows 端的对应流程见 <a href="./clash-node-setup.html">Clash Verge 订阅配置</a>，线路层面的数据看 <a href="./iplc-airport-review.html">IEPL 与普通中转对比</a>，流媒体解锁细节看 <a href="./streaming-unlock.html">流媒体解锁实测</a>。
+      </p>
+
+      <div class="sdj62-cta sdj62-cta--light">
+        <h3>需要小火箭可用的节点订阅</h3>
+        <p>闪电加速器控制台里选 Shadowrocket 格式，拿到的节点自带 UDP 转发，iOS 端直接导入。</p>
+        <div class="sdj62-btnrow">
+          <a class="sdj62-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">注册获取小火箭订阅</a>
+          <a class="sdj62-btn sdj62-btn--ghost" href="./faq.html">遇到问题看 FAQ</a>
+        </div>
+      </div>
+
+    </article>
+
+    <footer class="sdj62-foot">
+      <p>闪电加速器文档站 · sdj-net62.com.cn · 小火箭配置在 iOS 18.2 + Shadowrocket 2.2.50 验证</p>
+      <p>相关阅读：<a href="./index.html">订阅获取指南</a> · <a href="./clash-node-setup.html">Clash 配置</a> · <a href="./streaming-unlock.html">流媒体实测</a> · <a href="./airport-recommendation.html">机场挑选清单</a></p>
+      <p>© 2026 sdj-net62.com.cn</p>
+    </footer>
+  </main>
+</div>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

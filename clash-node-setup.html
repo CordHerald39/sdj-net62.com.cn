@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clash Verge / Clash Meta 订阅配置教程 | 闪电加速器 Clash 节点订阅</title>
+<meta name="description" content="闪电加速器 Clash 节点订阅配置教程：Clash Verge Rev 安装、远程订阅导入、proxy-groups 分组写法、规则集顺序、fake-ip 与 TUN 模式取舍，附可直接粘贴的 YAML 与常见错误对照。">
+<meta name="keywords" content="闪电加速器,Clash 节点订阅,Clash Verge,Clash Meta,稳定加速器,机场推荐,YAML 配置">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sdj-net62.com.cn/clash-node-setup.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="闪电加速器 · 客户端文档站">
+<meta property="og:title" content="Clash Verge / Clash Meta 订阅配置教程 | 闪电加速器 Clash 节点订阅">
+<meta property="og:description" content="远程订阅导入、proxy-groups 分组、规则集顺序与 fake-ip 取舍，附可粘贴 YAML。">
+<meta property="og:url" content="https://sdj-net62.com.cn/clash-node-setup.html">
+<link rel="icon" href="./assets/ad-popup.png" type="image/png">
+<link rel="stylesheet" href="./assets/skin.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Clash Verge / Clash Meta 订阅配置教程：闪电加速器 Clash 节点订阅怎么导入",
+  "description": "从 Clash Verge Rev 安装到远程订阅导入、proxy-groups 分组、规则集顺序、fake-ip 取舍的完整教程，含可直接粘贴的 YAML 片段。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-11-26",
+  "dateModified": "2026-12-03",
+  "wordCount": 2200,
+  "keywords": "闪电加速器,Clash 节点订阅,Clash Verge,Clash Meta,机场推荐",
+  "author": {"@type": "Person", "name": "老 K"},
+  "publisher": {"@type": "Organization", "name": "闪电加速器文档站", "url": "https://sdj-net62.com.cn/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sdj-net62.com.cn/clash-node-setup.html"}
+}
+</script>
+<meta name="twitter:card" content="summary">
+</head>
+<body class="sdj62-body">
+<div class="sdj62-shell">
+
+  <aside class="sdj62-side" aria-label="文档目录">
+    <a class="sdj62-brand" href="./index.html"><b>闪电加速器 · 文档</b><span>sdj-net62.com.cn</span></a>
+    <input class="sdj62-search" type="search" placeholder="搜索：订阅 / 分流 / 延迟" aria-label="站内搜索">
+    <div class="sdj62-navgroup">
+      <p>快速开始</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./index.html">订阅节点获取指南</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>客户端配置</p>
+      <ul class="sdj62-navlist">
+        <li><a class="sdj62-on" href="./clash-node-setup.html">Clash Verge / Meta 订阅配置</a></li>
+        <li><a href="./shadowrocket-tutorial.html">Shadowrocket 小火箭节点</a></li>
+        <li><a href="./v2rayn-windows-guide.html">v2rayN Windows 端</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>线路与实测</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./iplc-airport-review.html">IEPL 与普通中转对比</a></li>
+        <li><a href="./streaming-unlock.html">流媒体解锁实测</a></li>
+        <li><a href="./airport-recommendation.html">稳定机场挑选清单</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>排障</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./faq.html">常见问题 FAQ</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-sidefoot">
+      文档最后校对：2026-12-03<br>
+      适用版本：Clash Verge Rev 2.0+ / Meta 内核
+    </div>
+  </aside>
+
+  <main class="sdj62-main">
+    <nav class="sdj62-breadcrumb" aria-label="面包屑">
+      <a href="./index.html">文档</a> / 客户端配置 / Clash Verge
+    </nav>
+
+    <h1 class="sdj62-h1">Clash Verge / Clash Meta 订阅配置：把闪电加速器的节点订阅配到能用</h1>
+
+    <p class="sdj62-lead">
+      这篇只解决一个场景：Windows 或 macOS 上，用 Clash Verge Rev 加 Meta 内核，把闪电加速器的订阅链接变成一份分组清晰、分流不乱、晚高峰不掉线的配置。所有 YAML 都可以直接粘贴，参数是照着我本机跑了三个月的配置抄的。
+    </p>
+
+    <div class="sdj62-metarow">
+      <span>更新 2026-12-03</span>
+      <span>阅读约 10 分钟</span>
+      <span>适用 Clash Verge Rev 2.0+</span>
+    </div>
+
+    <div class="sdj62-toc"><p>本页目录</p><ol></ol></div>
+
+    <article class="sdj62-article">
+
+      <h2 id="sdj62-c1">一、先选对内核，别用原版 Clash</h2>
+      <p>
+        原版 Clash 内核在 2023 年就停止维护了，现在还在跑 <code>Clash for Windows</code> 的机器，最大问题是没有 <code>hysteria2</code> 与 <code>smux</code>，连接 IEPL 时握手开销比 Meta 大约多 20–30%。Clash Verge Rev 默认提供两个内核选项，装完第一件事就是切到 Meta：
+      </p>
+      <ol class="sdj62-steps">
+        <li><b>安装并切换内核</b><p>设置 → 内核 → 选 <code>clash-meta</code>，点下载。下载完重启 Verge，标题栏会显示内核版本号。</p></li>
+        <li><b>关掉「自动更新内核」</b><p>Meta 内核更新频繁，隔三差五换默认行为。跑稳的版本先别动，等社区反馈再升。</p></li>
+        <li><b>设置端口</b><p>设置 → 端口 → 混合端口填 7897。不要用 7890，那个端口被太多老工具默认占用。</p></li>
+      </ol>
+      <div class="sdj62-note">
+        <p>如果你之前装过原版 Clash for Windows，先把它的开机自启和服务清掉。两个内核抢同一个 TUN 适配器时，表现是「能连但所有网页超时」，很难直观判断。</p>
+      </div>
+
+      <h2 id="sdj62-c2">二、导入闪电加速器的远程订阅</h2>
+      <p>
+        订阅链接在闪电加速器控制台的「订阅」页拿，选 <strong>Clash（YAML）</strong> 那一栏，完整链接末尾应带 <code>&amp;flag=clash</code>。导入路径：配置 → 新建 → 远程 → 填 URL → 下载。
+      </p>
+      <p>
+        下载完成后你会看到节点数。进阶档以上一般是 40–60 个节点，分布在香港、日本、新加坡、美国西岸四个区域，加两个专线入口。如果节点数是 0，按顺序查：链接是否被换行截断、控制台是否欠费、本地 DNS 能否解析订阅域名。
+      </p>
+      <pre><code># 手工验证订阅是否可用（把链接换成你自己的）
+curl -sS -A "clash-verge/v2.0.0" -o sub.yaml -w "%{http_code} %{size_download}\n" \
+  "https://sub.sdj-net62.com/api/v1/client/subscribe?token=xxxx&amp;flag=clash"
+head -n 20 sub.yaml</code></pre>
+      <p>
+        返回 <code>200</code> 且体积在 30KB 以上就算正常。体积只有几百字节，说明返回的是错误页 HTML，通常是 token 过期或并发设备数超限。
+      </p>
+      <div class="sdj62-cta">
+        <h3>还没有订阅链接？</h3>
+        <p>注册闪电加速器后在控制台直接取 Clash 格式链接，同时给 Shadowrocket 与 sing-box 两种格式备用。</p>
+        <div class="sdj62-btnrow">
+          <a class="sdj62-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">打开注册页</a>
+          <a class="sdj62-btn sdj62-btn--ghost" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">客户端下载</a>
+        </div>
+      </div>
+
+      <h2 id="sdj62-c3">三、proxy-groups 怎么写才不折腾</h2>
+      <p>
+        机场默认给的配置通常只有一个 <code>PROXY</code> 大组，几十个节点全塞里面，手动挑节点纯靠运气。自己加三层分组，日常就不用再切了：
+      </p>
+      <ul>
+        <li><strong>选中层</strong>：<code>手动切换</code>，type 用 <code>select</code>，放专线节点在前。</li>
+        <li><strong>测速层</strong>：<code>自动选择</code>，type 用 <code>url-test</code>，interval 设 300 秒，容差 50ms。</li>
+        <li><strong>兜底层</strong>：<code>故障转移</code>，type 用 <code>fallback</code>，专线挂了自动走 BGP 中转。</li>
+      </ul>
+      <pre><code>proxy-groups:
+  - name: 手动切换
+    type: select
+    proxies:
+      - 故障转移
+      - 自动选择
+      - HK-IEPL-01
+      - JP-IEPL-02
+      - SG-BGP-03
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: false
+
+  - name: 自动选择
+    type: url-test
+    proxies:
+      - HK-IEPL-01
+      - HK-IEPL-02
+      - JP-IEPL-02
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+
+  - name: 故障转移
+    type: fallback
+    proxies:
+      - HK-IEPL-01
+      - JP-IEPL-02
+      - SG-BGP-03
+    url: https://www.gstatic.com/generate_204
+    interval: 180</code></pre>
+      <p>
+        这里有个细节：<code>自动选择</code> 只放同区域的专线节点。混进美国节点后，url-test 会因为美西延迟低一点就切过去，结果 YouTube 的解码区和你的物理位置差了半个地球，体验反而变差。区域分组的原则是「同区域比延迟，跨区域靠手动」。
+      </p>
+
+      <h2 id="sdj62-c4">四、规则集顺序决定你的日常体验</h2>
+      <p>
+        规则从上往下匹配，命中即止。所以顺序的本质是「把最该直连的放最前，最该走代理的放最后」。一份能长期用的顺序：
+      </p>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead><tr><th>优先级</th><th>规则</th><th>策略</th><th>原因</th></tr></thead>
+          <tbody>
+            <tr><td class="sdj62-num">1</td><td>DOMAIN-SUFFIX,cn / GEOIP,CN,no-resolve</td><td>DIRECT</td><td>国内站点与 CDN 全直连，省流量也最快</td></tr>
+            <tr><td class="sdj62-num">2</td><td>私有网段 192.168.0.0/16 等</td><td>DIRECT</td><td>局域网设备、打印机、NAS 不能走代理</td></tr>
+            <tr><td class="sdj62-num">3</td><td>RULE-SET,streaming</td><td>手动切换</td><td>Netflix / Disney+ 需要固定区域出口</td></tr>
+            <tr><td class="sdj62-num">4</td><td>RULE-SET,ai-sites</td><td>手动切换</td><td>ChatGPT 对出口 IP 敏感，别自动切</td></tr>
+            <tr><td class="sdj62-num">5</td><td>MATCH</td><td>自动选择</td><td>兜底</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre><code>rule-providers:
+  streaming:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Streaming/Streaming.yaml"
+    path: ./ruleset/streaming.yaml
+    interval: 86400
+
+rules:
+  - RULE-SET,streaming,手动切换
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,自动选择</code></pre>
+      <p>
+        注意 <code>GEOIP,CN</code> 一定要加 <code>no-resolve</code>。不加的话，Clash 会对每条命中 GEOIP 的域名做一次 DNS 解析，国内页面加载时的首包延迟能多出 100ms 以上。
+      </p>
+
+      <h2 id="sdj62-c5">五、DNS 与 fake-ip：开还是不开</h2>
+      <p>
+        结论是开，但要配合正确配置。fake-ip 模式让客户端把域名解析到 198.18.0.0/16 的假地址，代理层再按域名转发，好处是省一次真实解析，坏处是某些软件会拿假 IP 去做校验，比如老版本的游戏加速器、部分内网穿透客户端。
+      </p>
+      <pre><code>dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "stun.*.*"
+    - "+.msftconnecttest.com"
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN</code></pre>
+      <p>
+        <code>fake-ip-filter</code> 里把 STUN 和局域网域名排除掉，能避免语音通话连不上。<code>ipv6: false</code> 是刻意的：IEPL 链路目前只下发 IPv4 出口，开着 IPv6 会在某些站点上走空。
+      </p>
+
+      <h2 id="sdj62-c6">六、TUN 模式什么时候必须开</h2>
+      <p>
+        系统代理只对认代理的软件生效。浏览器、Telegram 认，但很多游戏、Epic 客户端、部分命令行工具不认。需要把这些也代理掉时，开 TUN。开了以后有两点要注意：
+      </p>
+      <ul>
+        <li>和系统自带的 VPN 客户端不能同时开，会自动断连或循环路由。</li>
+        <li>开了 TUN 就别再开别的全局代理工具，会出现「代理套代理」，延迟翻倍。</li>
+      </ul>
+
+      <h2 id="sdj62-c7">七、常见报错对照</h2>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead><tr><th>现象</th><th>大概率原因</th><th>处理</th></tr></thead>
+          <tbody>
+            <tr><td>订阅下载 403</td><td>token 失效 / 设备数超限</td><td>控制台重置订阅链接，或先在其他设备退出</td></tr>
+            <tr><td>节点全红</td><td>入口被本地防火墙拦 / 时间不同步</td><td>同步系统时间，防火墙放行内核进程</td></tr>
+            <tr><td>能 ping 通但网页打不开</td><td>DNS 污染 / fake-ip 冲突</td><td>清空 DNS 缓存，检查 fake-ip-filter</td></tr>
+            <tr><td>YouTube 1080p 就卡</td><td>落在 BGP 中转节点上</td><td>手动切 HK / JP 的 IEPL 节点</td></tr>
+            <tr><td>四点后突然全挂</td><td>订阅到期或流量用尽</td><td>控制台看剩余流量与到期时间</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        更多错误码归类见 <a href="./faq.html">常见问题 FAQ</a>。想弄清为什么专线节点在晚高峰更稳，看 <a href="./iplc-airport-review.html">IEPL 与普通中转的三个月对比数据</a>。
+      </p>
+
+      <div class="sdj62-cta sdj62-cta--light">
+        <h3>配置跑通了，接下来是选线路</h3>
+        <p>闪电加速器的 Clash 订阅里，专线节点名带 <code>IEPL</code> 后缀，优先选它们。挑选清单与套餐对照见下篇。</p>
+        <div class="sdj62-btnrow">
+          <a class="sdj62-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">获取 Clash 订阅</a>
+          <a class="sdj62-btn sdj62-btn--ghost" href="./airport-recommendation.html">看稳定机场挑选清单</a>
+        </div>
+      </div>
+
+    </article>
+
+    <footer class="sdj62-foot">
+      <p>闪电加速器文档站 · sdj-net62.com.cn · 本页配置在 Windows 11 + Clash Verge Rev 2.0.4 上验证通过</p>
+      <p>相关阅读：<a href="./index.html">订阅节点获取指南</a> · <a href="./shadowrocket-tutorial.html">小火箭分流规则</a> · <a href="./v2rayn-windows-guide.html">v2rayN 配置</a> · <a href="./iplc-airport-review.html">专线实测</a></p>
+      <p>© 2026 sdj-net62.com.cn</p>
+    </footer>
+  </main>
+</div>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

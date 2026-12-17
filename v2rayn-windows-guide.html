@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v2rayN Windows 配置教程：闪电加速器订阅导入与 TUN 排障</title>
+<meta name="description" content="v2rayN 6.x 在 Windows 上的完整配置：闪电加速器订阅导入、Xray 内核切换、TUN 模式、路由规则与常见 502、节点全红、内存占用过高的处理方法。">
+<meta name="keywords" content="v2rayN,闪电加速器,Windows 加速器,Clash 节点订阅,xray 配置,机场推荐">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sdj-net62.com.cn/v2rayn-windows-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="闪电加速器 · 客户端文档站">
+<meta property="og:title" content="v2rayN Windows 配置教程：闪电加速器订阅导入与 TUN 排障">
+<meta property="og:description" content="Xray 内核切换、订阅导入、TUN 模式与路由规则，附 502 与节点全红的具体处理顺序。">
+<meta property="og:url" content="https://sdj-net62.com.cn/v2rayn-windows-guide.html">
+<link rel="icon" href="./assets/ad-popup.png" type="image/png">
+<link rel="stylesheet" href="./assets/skin.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "v2rayN Windows 配置教程：闪电加速器订阅导入与 TUN 排障",
+  "description": "v2rayN 6.x 订阅导入、Xray 内核、TUN 模式与路由规则配置，含 502、节点全红、内存占高的排障顺序。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-11-14",
+  "dateModified": "2026-11-24",
+  "wordCount": 1750,
+  "keywords": "v2rayN,闪电加速器,Windows 加速器,Clash 节点订阅",
+  "author": {"@type": "Person", "name": "老 K"},
+  "publisher": {"@type": "Organization", "name": "闪电加速器文档站", "url": "https://sdj-net62.com.cn/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sdj-net62.com.cn/v2rayn-windows-guide.html"}
+}
+</script>
+<meta name="twitter:card" content="summary">
+</head>
+<body class="sdj62-body">
+<div class="sdj62-shell">
+
+  <aside class="sdj62-side" aria-label="文档目录">
+    <a class="sdj62-brand" href="./index.html"><b>闪电加速器 · 文档</b><span>sdj-net62.com.cn</span></a>
+    <input class="sdj62-search" type="search" placeholder="搜索：订阅 / 分流 / 延迟" aria-label="站内搜索">
+    <div class="sdj62-navgroup">
+      <p>快速开始</p>
+      <ul class="sdj62-navlist"><li><a href="./index.html">订阅节点获取指南</a></li></ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>客户端配置</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./clash-node-setup.html">Clash Verge / Meta 订阅配置</a></li>
+        <li><a href="./shadowrocket-tutorial.html">Shadowrocket 小火箭节点</a></li>
+        <li><a class="sdj62-on" href="./v2rayn-windows-guide.html">v2rayN Windows 端</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>线路与实测</p>
+      <ul class="sdj62-navlist">
+        <li><a href="./iplc-airport-review.html">IEPL 与普通中转对比</a></li>
+        <li><a href="./streaming-unlock.html">流媒体解锁实测</a></li>
+        <li><a href="./airport-recommendation.html">稳定机场挑选清单</a></li>
+      </ul>
+    </div>
+    <div class="sdj62-navgroup">
+      <p>排障</p>
+      <ul class="sdj62-navlist"><li><a href="./faq.html">常见问题 FAQ</a></li></ul>
+    </div>
+    <div class="sdj62-sidefoot">
+      文档最后校对：2026-11-24<br>
+      适用版本：v2rayN 6.42 / Xray 24.11
+    </div>
+  </aside>
+
+  <main class="sdj62-main">
+    <nav class="sdj62-breadcrumb" aria-label="面包屑">
+      <a href="./index.html">文档</a> / 客户端配置 / v2rayN
+    </nav>
+
+    <h1 class="sdj62-h1">v2rayN Windows 配置：闪电加速器订阅导入与 TUN 排障</h1>
+
+    <p class="sdj62-lead">
+      有人就爱用 v2rayN，理由很实在：轻、能同时挂多个订阅、路由规则能直接改 JSON。这篇按 Windows 11 上的实际操作写，从下载解压到订阅导入、内核切换、TUN 开起来，再到「有节点但网页 502」怎么一步步排。
+    </p>
+
+    <div class="sdj62-metarow">
+      <span>更新 2026-11-24</span>
+      <span>阅读约 8 分钟</span>
+      <span>v2rayN 6.42</span>
+      <span>Xray 24.11</span>
+    </div>
+
+    <div class="sdj62-toc"><p>本页目录</p><ol></ol></div>
+
+    <article class="sdj62-article">
+
+      <h2 id="sdj62-v1">一、下载与解压：别装在 Program Files</h2>
+      <p>
+        v2rayN 是绿色软件，解压即用。放到 <code>C:\Tools\v2rayN</code> 这种不带空格、不需要管理员权限的路径下。放进 <code>Program Files</code> 后，写订阅缓存时需要提权，会反复弹 UAC，很烦。
+      </p>
+      <p>
+        解压后目录里应该能看到 <code>v2rayN.exe</code>、<code>guiConfigs</code>、<code>bin</code> 三个关键项。<code>bin</code> 下面放内核，缺内核的话程序起来但「测试延迟」全红。
+      </p>
+      <ol class="sdj62-steps">
+        <li><b>首次启动用管理员身份运行一次</b><p>让程序注册 TUN 需要的驱动，之后再普通权限启动即可。</p></li>
+        <li><b>确认内核文件齐全</b><p><code>bin\xray</code> 目录里应有 <code>xray.exe</code> 与 <code>geoip.dat</code>、<code>geosite.dat</code>。</p></li>
+        <li><b>设置语言与主题</b><p>顺手关掉「自动检查更新」，跑稳的版本别乱动。</p></li>
+      </ol>
+
+      <h2 id="sdj62-v2">二、导入闪电加速器订阅</h2>
+      <p>
+        v2rayN 6.x 支持直接吃 Clash YAML 吗？不支持。它只认 base64 或 vmess/vless 链接列表。所以订阅格式要选对：
+      </p>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead><tr><th>控制台订阅格式</th><th>v2rayN 能否直接导入</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>Shadowrocket（base64）</td><td><span class="sdj62-badge sdj62-badge--ok">可以</span></td><td>推荐，节点列表完整</td></tr>
+            <tr><td>sing-box（JSON）</td><td><span class="sdj62-badge sdj62-badge--bad">不行</span></td><td>需手工转成客户端配置</td></tr>
+            <tr><td>Clash（YAML）</td><td><span class="sdj62-badge sdj62-badge--bad">不行</span></td><td>会报「没有找到节点」</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        导入路径：订阅 → 订阅设置 → 添加 → 备注写个名字，地址贴 base64 链接 → 确定 → 更新订阅。更新完主界面会出现节点列表。
+      </p>
+      <pre><code># 想先验证订阅是否是合法 base64 节点列表
+curl -sS "$SUB_URL" | base64 -d | head -n 5
+# 正常输出形如：
+# vmess://eyJ2IjoiMiIsInBzIjoiSEstSUVQTC0wMSJ9...
+# vless://uuid@hk.example:443?encryption=none&amp;security=reality...</code></pre>
+      <p>
+        解出来看到 <code>vmess://</code>、<code>vless://</code> 开头就对了。解出来是 HTML，说明链接失效。
+      </p>
+      <div class="sdj62-cta">
+        <h3>拿 base64 格式的订阅链接</h3>
+        <p>闪电加速器控制台里选 Shadowrocket 格式，就是 v2rayN 需要的 base64 节点列表。</p>
+        <div class="sdj62-btnrow">
+          <a class="sdj62-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">打开注册页</a>
+          <a class="sdj62-btn sdj62-btn--ghost" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">客户端下载</a>
+        </div>
+      </div>
+
+      <h2 id="sdj62-v3">三、内核与传输协议选择</h2>
+      <p>
+        设置 → 参数设置 → 核心类型，选 <code>xray</code>。原版 v2ray 内核已经不支持 reality 与部分新传输，闪电加速器的入站里有用到 reality 的节点，用老内核会直接连不上。
+      </p>
+      <p>
+        传输层偏好：IEPL 节点建议保持默认的 TCP + TLS，不要开 mux。mux 在专线上收益很小，反而会让部分站点做连接复用检测时出问题。BGP 中转节点可以开 mux 2，能省一点握手。
+      </p>
+
+      <h2 id="sdj62-v4">四、TUN 模式：什么时候必须开</h2>
+      <p>
+        系统代理模式下，只有认代理的软件会走代理。Windows 上不认代理的典型：Epic 客户端、部分游戏启动器、命令行工具、部分 UWP 应用。要代理这些，就得开 TUN。
+      </p>
+      <p>开启顺序：</p>
+      <ol class="sdj62-steps">
+        <li><b>先退出所有别的代理客户端</b><p>包括 Clash Verge、Netch、旧的 SS 客户端。两个 TUN 同时存在会互相截流，表现是「时快时慢」。</p></li>
+        <li><b>设置 → 系统代理 → 清除系统代理</b><p>TUN 和系统代理同时开会路由循环。</p></li>
+        <li><b>路由 → 开启 TUN 模式</b><p>第一次会装 wintun 驱动，装完重启程序。</p></li>
+        <li><b>用 <code>ipconfig</code> 确认虚拟网卡存在</b><p>能看到 <code>wintun</code> 或 <code>sing-tun</code> 适配器、且分配了地址，就是成功了。</p></li>
+      </ol>
+
+      <h2 id="sdj62-v5">五、路由规则的两条建议</h2>
+      <p>
+        v2rayN 的路由规则是 JSON，直接在「路由设置」里改。两条最实用的：
+      </p>
+      <pre><code>{
+  "domainStrategy": "IPIfNonMatch",
+  "rules": [
+    { "type": "field", "ip": ["geoip:private"], "outboundTag": "direct" },
+    { "type": "field", "domain": ["geosite:cn"], "outboundTag": "direct" },
+    { "type": "field", "domain": ["geosite:netflix", "geosite:openai"], "outboundTag": "proxy" },
+    { "type": "field", "ip": ["geoip:cn"], "outboundTag": "direct" },
+    { "type": "field", "network": "tcp,udp", "outboundTag": "proxy" }
+  ]
+}</code></pre>
+      <p>
+        <code>domainStrategy</code> 用 <code>IPIfNonMatch</code> 而不是 <code>IPOnDemand</code>，后者会让每个域名都先解析一次，首包延迟明显变高。
+      </p>
+
+      <h2 id="sdj62-v6">六、排障：502 与节点全红</h2>
+      <div class="sdj62-tablewrap">
+        <table>
+          <thead><tr><th>现象</th><th>第一步查什么</th><th>大概率结论</th></tr></thead>
+          <tbody>
+            <tr><td>节点可测延迟，网页 502</td><td>系统代理端口与 TUN 是否冲突</td><td>关掉其中一个</td></tr>
+            <tr><td>全部节点延迟 -1</td><td>系统时间是否同步</td><td>时间偏差超过 90 秒会导致 TLS 失败</td></tr>
+            <tr><td>开机后不自动连</td><td>启动项与服务</td><td>用管理员运行一次重新注册</td></tr>
+            <tr><td>内存占用涨到 800MB+</td><td>日志等级</td><td>把 loglevel 从 debug 改成 warning</td></tr>
+            <tr><td>只有某个网站打不开</td><td>路由规则顺序</td><td>把该域名规则提到 geosite:cn 之前</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        想用图形化更强、支持更多协议的客户端，回 <a href="./clash-node-setup.html">Clash Verge 配置教程</a>。iOS 端见 <a href="./shadowrocket-tutorial.html">小火箭实战</a>。想了解为什么专线在晚高峰更稳，看 <a href="./iplc-airport-review.html">线路实测数据</a>。
+      </p>
+
+    </article>
+
+    <footer class="sdj62-foot">
+      <p>闪电加速器文档站 · sdj-net62.com.cn · 本页在 Windows 11 23H2 + v2rayN 6.42 验证</p>
+      <p>相关阅读：<a href="./index.html">订阅获取指南</a> · <a href="./clash-node-setup.html">Clash 配置</a> · <a href="./airport-recommendation.html">机场挑选清单</a> · <a href="./faq.html">FAQ</a></p>
+      <p>© 2026 sdj-net62.com.cn</p>
+    </footer>
+  </main>
+</div>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>
